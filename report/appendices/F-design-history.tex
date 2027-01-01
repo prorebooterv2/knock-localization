@@ -1,0 +1,251 @@
+\section{Design history}
+\label{app:history}
+
+Six changes shaped the design described in this report: the second version of the
+proposal; the change of the piezo bias network after the first bench measurement; three
+decisions taken on 10 December 2026, before anything was glued: all parts go on the underside
+of the plate, the piezo discs move
+towards the short edges, and the sensors and discs are numbered in the order of the pins
+they are wired to; and the silent sensor bus of the recording program, after the first
+version had recorded knocks that nobody made. A
+number of smaller changes followed from individual tests; they are collected at the end.
+
+\subsection{From the first to the second proposal}
+
+The first proposal is not in the repository. This subsection relies on the summary
+of changes at the head of the second proposal and on its remarks about what was dropped.
+
+\begin{table}[htbp]
+  \centering
+  \caption{The two versions of the proposal.}
+  \label{tab:v1v2}
+  \begin{tabular}{@{}L{3.3cm}L{4.6cm}L{6.3cm}@{}}
+    \toprule
+    & First version & Second version (built) \\
+    \midrule
+    Plate & \qtyproduct{45 x 45}{\centi\metre}, \qty{5}{\milli\metre} & \qtyproduct{30 x 20}{\centi\metre}, \qty{2}{\milli\metre} \\
+    Cells & $3 \times 3$, \qty{15}{\centi\metre} square & $3 \times 3$, \qtyproduct{10 x 6.67}{\centi\metre} \\
+    Discovery board & On the plate, in the centre cell & Off the plate, on the table; its onboard accelerometer becomes the table reference \\
+    Accelerometers & Eight BMI160s; the centre cell was the Discovery board's & Nine: a ninth BMI160 takes the centre cell \\
+    Mounting & Screws and standoffs in laser-cut holes & Glue only; a \qty{2}{\milli\metre} sheet is not drilled \\
+    Clamp diodes & Schottky (BAT43 or BAT85) & 1N4148, which was available; lower leakage, higher clamp voltage \\
+    Parts list & As planned & As bought \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+\paragraph{Consequences for the physics.} The bending stiffness is proportional to $h^3$
+(\cref{eq:kirchhoff}), so the thinner plate is $(5/2)^3 = 15.6$ times more compliant. The
+wave speed scales as $\sqrt{h}$ at a given frequency (from \cref{eq:speeds}, with
+$D/\rho h \propto h^2$), so waves on the new plate are slower by a factor of
+$\sqrt{5/2} = 1.58$ and correspondingly shorter. Together with the smaller plate this moves
+the accelerometers into the regime of a few modes (\cref{sec:regimes}).
+
+\paragraph{Consequences for the layout.} The plate weighs about \qty{143}{\gram}
+($0.06\,\unit{\square\metre} \times \qty{2.38}{\kilo\gram\per\square\metre}$); the
+Discovery board and a breadboard would have added a comparable mass at its centre and
+dominated its modes, so the electronics were moved off the plate. The cells shrank from
+\qty{15}{\centi\metre} squares to \qtyproduct{10 x 6.67}{\centi\metre}, which lowers the
+quantization floor of Benchmark~1 from \qty{5.7}{\centi\metre} to \qty{3.2}{\centi\metre}
+(\cref{sec:floor}) and puts neighbouring sensors closer together, which makes the
+crosstalk guard more important.
+
+\subsection{The piezo bias network}
+
+The proposal specified a bias resistor of \qty{1}{\mega\ohm} per channel and a divider of
+two \qty{100}{\kilo\ohm} resistors for the mid-rail reference: high values, chosen for a
+low high-pass corner and a small divider current.
+
+\begin{enumerate}
+  \item \textbf{Observation} (9 December 2026). The four inputs idled at 1048, 1050, 1010
+        and \qty{1032}{\milli\volt} while sampling, not at \qty{1650}{\milli\volt}. The
+        board self-check, which converts each input only a few times, had read
+        \qtyrange{1594}{1601}{\milli\volt} on the same wiring.
+  \item \textbf{Explanation.} The difference between the two readings is the sampling
+        itself. Each conversion charges the ADC's sampling capacitor from the pin; at
+        $\fs = \qty{100}{\kilo\hertz}$ per channel this is an average current, equivalent
+        to a resistor $\Radc = 1/(\fs\Cadc)$ from the pin to ground, of
+        \qtyrange{1.7}{2}{\mega\ohm}. Against a \qty{1}{\mega\ohm} bias resistor this is a
+        divider (\cref{sec:adc-load}).
+  \item \textbf{Change.} Bias resistor \qty{100}{\kilo\ohm}; divider two
+        \qty{10}{\kilo\ohm} resistors. The source resistance seen by the ADC falls by a
+        factor of about nine.
+  \item \textbf{Result.} Idle level \qty{1.53}{\volt} (1894 to 1908 counts), as the model
+        predicts; noise 2.5 counts RMS on battery.
+  \item \textbf{Cost.} The high-pass corner with the disc's capacitance rises tenfold, to
+        between 53 and \qty{159}{\hertz} for a disc of 30 to \qty{10}{\nano\farad}
+        (\cref{sec:corners}); the divider draws \qty{165}{\micro\ampere} instead of
+        \qty{16.5}{\micro\ampere}; the idle level is \qty{0.12}{\volt} below mid-scale, so
+        the headroom is slightly asymmetric.
+  \item \textbf{Follow-up.} The test criterion was re-centred from 2048 to 1900 counts.
+        Both language versions of the proposal and the bench documentation were updated
+        to the new values.
+\end{enumerate}
+
+\subsection{Parts on the underside of the plate}
+\label{sec:history-underside}
+
+In the first assembly plan the modules, the discs and their cables were on the top face,
+the cables taped flat to the plate every few centimetres on their way to the exit edge,
+and the plate was to stand on feet \qtyrange{10}{12}{\milli\metre} high.
+
+\begin{enumerate}
+  \item \textbf{Problem.} The top face is also the knocking surface. Parts and taped
+        cables took up part of it; the test points that fell on a part needed
+        replacement positions \qty{1}{\centi\metre} beside it; and a knock could hit a
+        module, a disc or a wire.
+  \item \textbf{Change} (10 December 2026). Modules, discs and wires are on the underside.
+        The top face is empty.
+  \item \textbf{Reasons.} The knocking surface is free: every test point is knocked where
+        it is drawn, and no part can be hit. And less mass is taped to the plate: under
+        the plate each bundle drops to the base in a slack arc and is taped there, instead
+        of lying taped along a \qty{143}{\gram} sheet.
+  \item \textbf{Consequences for the build.} The feet are taller, planned at about
+        \qty{30}{\milli\metre} (about \qty{45}{\milli\metre} as built) instead of \qtyrange{10}{12}{\milli\metre}, set by the
+        measured height of a connector and its wire bend plus \qty{5}{\milli\metre}. The
+        cell lines, part positions and test points are copied from the template to the
+        top face, and the parts are glued on these marks seen through the plate, where
+        left and right are swapped. A module hangs from its glue joint and is knocked from
+        directly above, which is one more reason for glue rather than tape. The cables
+        are fixed to the base, not to the plate (\cref{sec:mounting,sec:assembly}).
+  \item \textbf{Consequences for the tests.} The rule to knock \qty{1}{\centi\metre}
+        beside a part is gone, and with it the open question of replacement positions for
+        grid points on parts (\cref{sec:dataset-grid}). The saturation test (t05) knocks
+        on the top face right above each module, which is the worst case and now a place
+        that will be hit in use.
+  \item \textbf{Outcome.} The supply contacts that had opened under knocks on the
+        breadboard (\cref{sec:t05}) gave no trouble on the plate, where the supply leads are
+        soldered: no sensor was reset in the knock test of 16~December
+        (\cref{sec:plate-tests}). How much the hanging connectors and wire arcs load each
+        module was not measured.
+\end{enumerate}
+
+\subsection{The positions of the piezo discs}
+\label{sec:history-discs}
+
+The proposal first placed the four discs at the inner grid intersections,
+$(\pm5, \pm3.33)$~\unit{\centi\metre}.
+
+\begin{enumerate}
+  \item \textbf{Calculation} (for this report, before the discs were glued). The position
+        error of the arrival-time method is $v_\mathrm{eff}\,\sigma_t$ times a geometric
+        factor (\cref{eq:dop}). For the planned positions that factor has a median of 8.2
+        over the 35 points of the test grid and reaches 16.8; only 9 points are at 2 or
+        below. A median error of \qty{2}{\centi\metre} would have needed onset times good
+        to \qtyrange{5}{11}{\micro\second}.
+  \item \textbf{Change} (10 December 2026). Discs at $(\pm13, \pm5)$~\unit{\centi\metre}:
+        P0 $(+13, -5)$, P1 $(+13, +5)$, P2 $(-13, +5)$, P3 $(-13, -5)$ in the numbering
+        adopted the same day (\cref{sec:history-numbering}), each disc P$k$ on ADC input
+        A$k$ as before. The centre of each disc is \qty{2}{\centi\metre} from a short
+        edge and \qty{5}{\centi\metre} from a long edge.
+  \item \textbf{Result, computed.} Median 1.55, largest value 4.9 (the four corner points
+        of the grid), 21 points at 2 or below (\cref{tab:dop}). This is geometry; what the
+        arrival-time method achieved on the plate is in \cref{sec:results}.
+  \item \textbf{Cost.} The factor at the plate centre rises from 1.08 to 1.49. The first
+        edge reflection follows the direct wave after
+        \qtyrange{0.09}{0.18}{\milli\second} instead of \qtyrange{0.3}{0.6}{\milli\second}.
+        The plate centre is \qty{13.9}{\centi\metre} from every disc instead of
+        \qty{6.0}{\centi\metre}.
+  \item \textbf{Not chosen.} Discs in the corners, $(\pm13, \pm8.3)$~\unit{\centi\metre},
+        would give a median of 1.16 and at most 1.38, but the feet stand there.
+  \item \textbf{Follow-up.} The feet are limited to \qtyproduct{2.5 x 2.5}{\centi\metre}
+        so that they keep \qty{6.5}{\milli\metre} from the discs. Both language versions of
+        the proposal, the assembly and test procedures, the recording script (which uses
+        the positions for the wave-speed fit) and its test data were updated. No test
+        point had to move: the nearest ones, $(\pm12, \pm4)$, are \qty{1.4}{\centi\metre}
+        from a disc centre.
+\end{enumerate}
+
+\subsection{The numbering of the sensors and discs}
+\label{sec:history-numbering}
+
+The proposal numbered the eight outer sensors clockwise from the top left (I0 top left,
+I1 top centre, \ldots, I7 left) and the discs P0 $(-13, +5)$, P1 $(+13, +5)$,
+P2 $(+13, -5)$, P3 $(-13, -5)$.
+
+\begin{enumerate}
+  \item \textbf{Change} (10 December 2026, before anything was glued). I0 is the middle of
+        the bottom row, the row nearest the breadboard, and I1 to I7 follow
+        counter-clockwise as seen from above; I8 stays in the centre
+        (\cref{tab:positions}). P0 and P2 exchange places, so that P0 and P1 are at the
+        right short edge and P2 and P3 at the left one. No position moved: only the
+        numbers at the positions changed. Sensor I$k$ is on multiplexer channel $k$ and
+        disc P$k$ on input A$k$, as before.
+  \item \textbf{Reason.} Seen from the breadboard, which stands beside the long edge at
+        $y = \qty{-10}{\centi\metre}$, the numbers now follow the order of the multiplexer's
+        channel pins and of the inputs A0 to A3, so the cable bundles run side by side
+        without crossing. The cables do not become shorter: the far row of sensors is as
+        far from the breadboard as before.
+  \item \textbf{What follows.} The zone numbers of Benchmark~1 move with the sensors.
+        The actions of the animated figure and the keys of the simulated keypad stay with
+        their places on the plate (\cref{tab:actions}). In the symmetry check of the gain
+        calibration the pairs are now I0 with I4 and I2 with I6, and the corners are I1,
+        I3, I5 and I7. The geometric factor of the arrival-time method depends on the four
+        positions and not on their names, so its values are unchanged. The firmware holds
+        no positions and was not changed.
+  \item \textbf{Earlier logs.} The logs of the breadboard tests remain valid: there a
+        sensor number means a multiplexer channel, not a place on the plate.
+\end{enumerate}
+
+\subsection{The silent sensor bus}
+\label{sec:history-silent-bus}
+
+\begin{enumerate}
+  \item \textbf{First version} of \code{knock_collect} (16 to 18~December). While it waited for
+        a knock it read one accelerometer buffer every \qty{10}{\milli\second}, between two
+        searches of the piezo samples. A knock could also be triggered by an accelerometer
+        alone. The program was ready again about \qty{0.6}{\second} after a knock.
+  \item \textbf{Observation} (18~December). Seventeen knocks in \qty{82}{\second} with nobody at
+        the plate; every read of a buffer puts a burst on all four piezo inputs
+        (\cref{sec:bus-coupling}). The bursts also fell into the windows of real knocks, where
+        they spoil the arrival times, and made the search of one half of the ADC buffer take
+        \qty{4}{\milli\second} instead of \qty{1.1}{\milli\second}.
+  \item \textbf{Change} (21~December). No transfer on the bus while waiting. The sensors'
+        buffers are allowed to overflow and are read after the piezo window is complete, in
+        the format with headers, and each sensor's sample period is measured, because the
+        samples now have to be counted back over up to 131 frames (\cref{sec:collect}).
+  \item \textbf{Cost.} Ready after \qty{0.8}{\second}; a knock that only the accelerometers would
+        have noticed is not recorded; a failed sensor is noticed only at the next knock.
+  \item \textbf{Not chosen.} A change of the hardware (other wiring, a separate supply for the
+        input circuit), because the coupling path is not known and the plate was already in
+        use.
+\end{enumerate}
+
+\subsection{Smaller changes}
+
+\begin{longtable}{@{}L{2.3cm}L{5.4cm}L{6.4cm}@{}}
+  \caption{Smaller design changes, in order of time.}\label{tab:changes}\\
+  \toprule
+  When & Change & Reason \\
+  \midrule
+  \endfirsthead
+  \toprule
+  When & Change & Reason \\
+  \midrule
+  \endhead
+  \bottomrule
+  \endfoot
+  First bench run & Bus peripherals clocked from the \qty{16}{\mega\hertz} oscillator; blocking transfers on the sensor bus & Timing values truncated at \qty{80}{\mega\hertz} (\cref{sec:i2c-clock}) \\
+  First bench run & Straps soldered on each module & Seven modules switched to SPI together (\cref{sec:module-prep}) \\
+  After 3 Dec & A sensor is ready only if its configuration reads back and its buffer fills; diagnostic register dump; frame-count check in t04 & A module that delivered no frames passed (\cref{sec:t04}) \\
+  After 3 Dec & Rate limit \qty{\pm2}{\percent} $\rightarrow$ \qty{\pm4}{\percent} & Measured spread of the modules (\cref{sec:t05}) \\
+  After 3 Dec & Module 2 replaced by the spare (module 9) at I4; module 4 moved to I2 & Module 2 delivers no frames (\cref{sec:module-state}) \\
+  After 4 Dec & t05 distinguishes \enquote{no data} from zero, lists errors per sensor, re-initialises silent sensors & A sensor that dropped out passed (\cref{sec:t05}) \\
+  Before 9 Dec & A timeout stops the round and starts bus recovery; time limit \qty{100}{\milli\second} & A stuck bus cost one time limit per sensor (\cref{sec:fault-handling}) \\
+  9 Dec & Piezo bias network & Above \\
+  9 Dec & Piezo tests on battery & Mains interference with the charger (\cref{sec:hum}) \\
+  9 Dec & Recording script starts a new file when the knock numbers start again & Two runs were merged into one file after a restart \\
+  10 Dec & Modules, discs and wires on the underside; feet planned at about \qty{30}{\milli\metre} & Knocking surface free; less mass taped to the plate (\cref{sec:history-underside}) \\
+  10 Dec & Piezo discs moved to $(\pm13, \pm5)$~cm & Geometric dilution of the arrival-time method (\cref{sec:history-discs}) \\
+  10 Dec & Sensors and discs renumbered: I0 bottom centre, counter-clockwise; P0 and P2 exchanged & Cable bundles in the order of the pins, without crossing (\cref{sec:history-numbering}) \\
+  10 Dec & Piezo trigger: three samples in a row & Spikes one sample wide (\cref{sec:spikes}) \\
+  16 Dec & Onset search starts \qty{0.5}{\milli\second} before the trigger & The nearest disc passes the onset level before the trigger level; its first samples counted as noise (\cref{sec:piezo-processing}) \\
+  16 Dec & Supply leads of the sensors soldered; plate assembled & Resets under knocks (\cref{sec:dips}) \\
+  16 Dec & Guard ratio 1.3 $\rightarrow$ 1.05; gains of I3 and I4 set by hand & Most knocks were \enquote{uncertain}; T7 failed (\cref{sec:b1-gains}) \\
+  17 Dec & Early RMS as a second feature, off by default & The nearest sensor is the loudest only at first (\cref{sec:b1-feature}) \\
+  17 Dec & Trained zone classifier on the laptop & Better at the sensor marks (\cref{sec:b1-results}) \\
+  18 Dec & Loose wire of piezo input A2 reseated & P2 was never first (\cref{sec:t10}) \\
+  21 Dec & Silent bus in \code{knock_collect} & Above \\
+  22 Dec & Constants for 143 instead of 146 frames in a full buffer & Observed on the board, agrees with the datasheet (\cref{sec:present-budget}) \\
+  24 Dec & A sensor with unusable data is set up again; warning on the laptop & I5 without data for more than sixteen hours (\cref{sec:i5-fault}) \\
+\end{longtable}

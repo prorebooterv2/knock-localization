@@ -1,0 +1,361 @@
+\section{Hardware selection and mechanical build}
+\label{sec:hardware}
+
+\subsection{What the hardware has to do}
+
+Three requirements shaped the selection.
+
+\begin{enumerate}
+  \item \textbf{One sensor per zone, plus timing.} Benchmark~1 needs an amplitude from each
+        of the nine cells. Benchmark~2 additionally needs arrival times, which requires a
+        sampling interval much shorter than the time the wave takes between sensors.
+  \item \textbf{The plate must stay a plate.} Everything fixed to a \qty{143}{\gram} sheet
+        changes how it vibrates. Sensors have to be light and rigidly coupled; everything
+        else stays off.
+  \item \textbf{Parts that can be bought locally and hand-soldered.} The design uses breakout
+        modules and through-hole parts on a breadboard; there is no custom circuit board.
+\end{enumerate}
+
+The complete parts list is in \cref{app:parts}. The following subsections give the reason
+for each choice and what was considered and rejected.
+
+\subsection{Parts and the reasons for them}
+
+\paragraph{Microcontroller board: B-L475E-IOT01A.} The Discovery kit was already owned. It
+provides an STM32L475VG microcontroller, a debug probe with a virtual serial port on the
+same USB cable, a 12-bit ADC that can be read by DMA, two I\textsuperscript{2}C buses
+brought out separately (one on the Arduino-style header for our sensors, one internal with
+an LSM6DSL accelerometer already on it), and a Wi-Fi module that the proposal lists as an
+optional output path. The Wi-Fi module was not used. The onboard LSM6DSL costs nothing and serves as the table
+reference in the bench tests.
+
+\paragraph{Plate: acrylic, \qtyproduct{30 x 20}{\centi\metre}, \qty{2}{\milli\metre}.}
+The first proposal assumed a \qtyproduct{45 x 45}{\centi\metre} sheet of \qty{5}{\milli\metre};
+the sheet that was bought is smaller and thinner. This changed the design more than any
+other decision (\cref{app:history}): bending stiffness scales with the cube of the
+thickness, so the plate is $(5/2)^3 \approx 16$ times more flexible, waves are slower and
+shorter, and a \qty{2}{\milli\metre} sheet cannot be drilled without the risk of cracking.
+Everything is therefore glued, and screws, standoffs and laser-cut holes were dropped.
+
+\paragraph{Accelerometers: GY-BMI160 modules.} The BMI160 is a six-axis inertial sensor;
+only its accelerometer is used. The properties that matter here, from its
+datasheet~\cite{bmi160}: selectable full scale up to \qty{\pm16}{\gee} (a knock next to a
+sensor can reach several \unit{\gee}); output data rates from \qtyrange{12.5}{1600}{\hertz};
+a \qty{1024}{\byte} buffer, which lets the microcontroller collect samples in bursts
+instead of serving each sensor at every sample; and a current of typically
+\qty{180}{\micro\ampere} with the gyroscope suspended. On the GY-BMI160 breakout the chip
+comes with a regulator, pull-up resistors and \qty{2.54}{\milli\metre} pads. Ten modules
+were bought, nine for the plate and one spare.
+
+The BMI160 has only two possible bus addresses (\texttt{0x68} and \texttt{0x69}, selected
+by one pin), so nine of them cannot share a bus directly. That is what the multiplexer is
+for.
+
+\paragraph{Multiplexer: TCA9548A module.} It connects any of eight downstream
+I\textsuperscript{2}C channels to the upstream bus under control of a one-byte register.
+Eight sensors at address \texttt{0x68} go behind its eight channels; the ninth sensor is
+strapped to \texttt{0x69} and sits on the upstream side, next to the multiplexer's own
+address \texttt{0x70}. The TCA9548A is specified for bus speeds up to
+\qty{400}{\kilo\hertz} (\cref{app:unchecked}).
+This limit, not the sensor (whose interface is specified up to \qty{1}{\mega\hertz}
+\cite{bmi160}), is what caps the bus speed and with it the accelerometers' sampling rate
+(\cref{sec:bus-budget}).
+
+\paragraph{Piezo discs: \qty{27}{\milli\metre}, bare brass.} These are the sounder
+elements sold for buzzers: a ceramic layer on a brass disc, with no housing. Used as a
+sensor, bending of the brass strains the ceramic and produces a charge. They are thin,
+light, cost little and have a usable bandwidth far above the accelerometers'. Six were
+bought, four for the plate and two spare.
+
+\paragraph{Clamp diodes: 1N4148 in place of BAT43.} The first design called for small
+Schottky diodes (BAT43 or BAT85), which clamp at about \qty{0.3}{\volt} beyond the supply
+rails. They were not in stock; 1N4148 silicon switching diodes were. The consequences are
+followed through in \cref{sec:clamp}: the clamp levels move out to about
+\qty{-0.65}{\volt} and \qty{3.95}{\volt}, which has to be within what the microcontroller
+pin tolerates, and the leakage at the bias point is a few nanoamperes, which is
+negligible. Power Schottky diodes such as the 1N5819 were ruled out from the start because
+of their much larger leakage.
+
+\paragraph{Passive parts.} Metal-film resistors (\qty{1}{\percent}) for the bias network
+and the series resistors, \qty{1}{\nano\farad} ceramic capacitors for the input filter,
+and \qty{10}{\micro\farad} in parallel with \qty{100}{\nano\farad} to hold the bias node
+steady. The values are derived in \cref{sec:frontend}.
+
+\paragraph{Wiring.} Each accelerometer is connected by four \qty{30}{\centi\metre}
+jumper wires with crimped sockets (supply, ground, clock, data). The piezo leads are
+26~AWG stranded wire, about \qty{40}{\centi\metre} per lead, twisted in pairs to
+reduce pickup. On the discs the lead to the brass is yellow and the lead to
+the ceramic is red.
+
+\paragraph{What was rejected, in summary.}
+\begin{itemize}
+  \item \emph{Electronics on the plate} (first proposal): too much mass on a \qty{143}{\gram} sheet.
+  \item \emph{Screws and standoffs:} no drilling in \qty{2}{\milli\metre} acrylic.
+  \item \emph{Foam tape under the sensors:} it damps exactly the vibration that is measured.
+  \item \emph{Parts and cables on the top face} (the first assembly plan): they take up
+        part of the knocking surface, and the cables have to be taped along the plate
+        (\cref{sec:history-underside}).
+  \item \emph{An output rate of \qty{800}{\hertz}:} the data alone would fill the bus (\cref{sec:bus-budget}).
+  \item \emph{A faster bus (Fast-mode Plus):} excluded by the multiplexer.
+  \item \emph{Schottky clamps:} not available; power Schottkys leak too much.
+  \item \emph{A \qty{1}{\mega\ohm} bias resistor:} loaded down by the sampling ADC (\cref{sec:adc-load}).
+\end{itemize}
+
+\subsection{Preparing the accelerometer modules}
+\label{sec:module-prep}
+
+Each module needs two straps and a flat back before it can be used.
+
+\paragraph{CS to the module's \qty{3.3}{\volt} pin.} The BMI160 chooses between
+I\textsuperscript{2}C and SPI from the behaviour of its chip-select pin. After power-up it
+is in I\textsuperscript{2}C mode; a rising edge on chip select switches the interface to
+SPI \enquote{until a reset or the next power-up occurs}, and the datasheet recommends
+hard-wiring the pin to the supply for I\textsuperscript{2}C use
+\cite[section~3.2.1]{bmi160}. A module in SPI mode does not answer on the bus at all, not
+even to the reset command, so the firmware cannot bring it back.
+
+This was met on the first bench run. Chip select was then connected to the breadboard's
+supply rail by a jumper wire per module. Between two tests seven modules stopped answering
+at the same time; removing and restoring power brought them back. A long wire with one
+imperfect contact produces exactly the low-to-high step that the chip interprets as a
+request for SPI. Since then the link is a short soldered wire from CS to the module's own
+\qty{3.3}{\volt} pin, so that chip select and the chip's supply rise together
+(\cref{fig:module-photos}). During the breadboard tests one module (the spare, by then in
+the array) still had its links on the breadboard; they were soldered on
+the module before it was glued to the plate.
+
+\paragraph{Address strap.} The address-select pin (labelled SAO on the module, SDO in the
+datasheet) is linked to ground on the eight modules behind the multiplexer (address
+\texttt{0x68}) and to \qty{3.3}{\volt} on module~8 (address \texttt{0x69}), which becomes
+I8 on the bus trunk.
+
+With both straps on the module itself, only four wires run to each sensor.
+
+\paragraph{Flat back.} The module is glued with its back on the acrylic, so nothing may
+protrude there. On the plate the module hangs under the sheet with its connector pointing
+down. The pin header is inserted from the component side and the tails on the
+back are cut flush, to less than about \qty{0.5}{\milli\metre}, which the glue layer takes
+up. The alternative, soldering four wires directly, is lighter and flatter but harder to
+rewire.
+
+\paragraph{Supply check and labels.} The modules have a small regulator between their VIN
+and \qty{3.3}{\volt} pins. Fed with \qty{3.3}{\volt} at VIN, the chip sees slightly less;
+the procedure is to measure the module's \qty{3.3}{\volt} pin and to feed that pin directly
+if it reads below about \qty{3.0}{\volt}. The values were not written down: neither the
+supply at the chip nor the pull-up resistance of the individual modules is recorded. Each
+module carries a number (0--9) on tape.
+
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=0.48\linewidth]{../slides/progress-1/media/photos/module-forward.jpg}\hfill
+  \includegraphics[width=0.48\linewidth]{../slides/progress-1/media/photos/module-backward.jpg}
+  \caption{An accelerometer module with its two soldered links, before gluing: the red wire
+  connects chip select to the module's \qty{3.3}{\volt} pin, the yellow wire the
+  address-select pin to ground.}
+  \label{fig:module-photos}
+\end{figure}
+
+\subsection{Preparing the piezo discs}
+
+A disc has two electrodes on the same face: the brass plate (the large outer area) and the
+silvered ceramic in the middle. The other face is plain brass and is the one that is glued
+to the plate. One lead is soldered to the brass near the rim, the other to the silver near its
+edge, with a small joint made in under two seconds: too much heat lifts the silver or
+depolarises the ceramic, and a heavy blob of solder changes the disc's response. The leads
+are soldered before the disc is glued, because a good joint cannot be made afterwards. The two leads are
+twisted along their length.
+
+Each disc is checked with a multimeter: no continuity between the leads, a capacitance in
+the range of \qtyrange{10}{30}{\nano\farad} that is similar for all discs, and a jump in
+the DC voltage reading when the disc is tapped. The capacitances were not recorded, so the
+high-pass corner of the input circuit is known only as a range (\cref{sec:corners}).
+
+\subsection{Mounting}
+\label{sec:mounting}
+
+The rule is: sensors rigidly on the plate, the plate isolated from the table, as little
+extra mass on the plate as possible, and nothing loose touching the plate.
+
+\paragraph{Everything on the underside.} The modules, the piezo discs and all wires are on
+the underside of the plate. The top face stays empty and is the knocking surface. This was
+decided on 10 December 2026, while the plate was being assembled, for two reasons
+(\cref{sec:history-underside}): with parts on top, some test points lie on a part and a
+knock can hit a module or a wire; and cables on top have to be taped along the plate,
+which adds their mass and the tape's to a \qty{143}{\gram} sheet, whereas a cable under
+the plate can drop straight to the base.
+
+\begin{itemize}
+  \item \textbf{Accelerometer modules:} one small drop of cyanoacrylate in the middle of
+        the flat back, the module placed on its mark and pressed for \qty{30}{\second}. A
+        thin layer couples better than a thick one.
+        All nine modules are glued in the same orientation, so that their axes point the
+        same way. Under the plate a module hangs from its glue joint and is knocked from
+        directly above.
+  \item \textbf{Piezo discs:} brass face against the plate, glued in the same way, leads
+        towards the exit edge.
+  \item \textbf{Cables:} each bundle drops from its module to the base in a slack arc and
+        is taped to the base \qtyrange{3}{4}{\centi\metre} from the point below the module,
+        on the side towards the breadboard. The disc leads do the same. From the tape
+        onwards the wires run on the base to the breadboard; cable ties are used on the
+        base only. No wire touches the plate, another module or a disc, and no arc is
+        taut: a taut wire carries the table's vibration to the sensor and pulls on the
+        glue joint, and a wire that can slap the plate produces false knocks. A pull on
+        the breadboard ends at the tape on the base and not at a module.
+\end{itemize}
+
+The proposal planned a comparison of glue against thin double-sided tape on an offcut
+(test T8), using the spare module. The spare has since replaced a faulty module
+(\cref{sec:module-state}), so there was none left. T8 was not run: cyanoacrylate was used
+without the comparison. That a module hangs from its joint and is knocked from above was one
+more reason for glue.
+
+\subsection{Isolation from the table}
+\label{sec:isolation}
+
+The plate stands on four feet in its corners. Each foot is a stack of
+\qtyproduct{2.5 x 2.5}{\centi\metre} squares cut from \qty{2}{\milli\metre} foam sheet,
+fixed to each other with double-sided tape; the \qtyproduct{2 x 2}{\centi\metre} squares
+that had been cut for the first plan can be used if the stack stands firm. The outer edges
+of a foot are about \qty{5}{\milli\metre} inside the plate's edges, and a foot keeps at
+least \qty{5}{\milli\metre} from the corner modules and from the discs: a
+\qty{2.5}{\centi\metre} foot ends \qty{6.5}{\milli\metre} from the nearest disc, a
+\qty{3}{\centi\metre} foot would end \qty{1.5}{\milli\metre} from it.
+
+With the parts underneath, the feet have to be taller than the first plan's
+\qtyrange{10}{12}{\milli\metre}. Their height is set by measurement: with a connector
+plugged on a module and its wires bent the way they run, the distance from the
+module's back to the lowest point of the wires, plus \qty{5}{\milli\metre}. The plan
+estimated about \qty{30}{\milli\metre}; as built the feet are about
+\qty{45}{\milli\metre} tall. All four feet must be equally tall.
+
+The feet stand on a base of corrugated plastic board,
+\qtyproduct{30 x 50}{\centi\metre}, which lies
+flat on the table and also carries the breadboard and the Discovery board beside one long
+edge of the plate. The wires are taped to this base.
+
+The feet serve three purposes. They make room under the plate for the modules, their
+connectors and the wires. They keep the plate clear of the table, so the
+plate can bend freely. And together with the plate's mass $m$ they form a mass--spring
+system of stiffness $k$ with the resonance frequency
+\begin{equation}
+  f_0 = \frac{1}{2\pi}\sqrt{\frac{k}{m}} ,
+\end{equation}
+above which (from about $\sqrt{2}\,f_0$) vibration of the table reaches the plate
+attenuated. The softer the feet, the lower $f_0$ and the better the isolation; soft feet
+also come closest to the free-edge condition assumed when the plate's modes are
+estimated in \cref{sec:modes}. A stack of the same foam is softer the taller it is, so
+the taller feet lower $f_0$; they are also easier to tilt, which is why a taller foot is
+made wider. Neither $f_0$ nor the stiffness of the foam was measured, so how well the feet
+isolate the plate is not known.
+
+The Discovery board lies on the base without foam under it. Its accelerometer is the
+table reference, so it must move with the table.
+
+\subsection{Assembly}
+\label{sec:assembly}
+
+The assembly procedure (\file{docs/bench/assembly.md}) fixes an order that keeps the
+irreversible steps last.
+
+\begin{enumerate}
+  \item \emph{Before any glue:} all breadboard tests pass; the piezo leads are soldered and
+        the input circuit is tested with the discs loose; every module has a flat back,
+        soldered straps and a label; the gap that the feet have to provide is measured.
+  \item \emph{Base and feet.} The plate's outline is marked on the base and the feet are
+        built inside its corners.
+  \item \emph{Marks on the top face.} The plate is laid on a full-scale paper template and
+        the cell lines, the nine sensor positions, the four disc positions and the 35 test
+        points are copied to the top face with a fine permanent marker. The plate is then
+        turned over onto a soft cloth. The marks are seen through the plate, mirrored; a
+        part glued on its mark is at its position. Seen from the underside left and right
+        are swapped, so no part is placed from memory.
+  \item \emph{Dry fit.} Every module and disc is laid on its position with its wires
+        attached, to check that each bundle reaches the breadboard with slack once the
+        plate stands on its feet.
+  \item \emph{Glue.} The places on the underside are cleaned with isopropyl alcohol (not
+        acetone, which attacks acrylic; and not on the top face, where it would remove
+        the marks). The modules and the discs are glued; the glue sets before anything
+        is pulled or turned.
+  \item \emph{Turn and wire.} The plate is turned over along the exit edge, like closing a
+        book, and held above the feet while each bundle is taped to the base in its slack
+        arc. Then the plate goes on its feet, with a small piece of double-sided tape on
+        each.
+  \item \emph{Check,} looking through the gap from the side and pressing lightly on the
+        middle of the plate: no connector and no module touches the base, no wire is
+        pinched under a foot, every arc is slack.
+\end{enumerate}
+
+The plate was assembled in this order and finished on 16~December 2026.
+\Cref{fig:plate-photo} shows it from above and \cref{fig:wiring-photo} the electronics
+beside it. The input circuit and the multiplexer take up two breadboards. On the same day
+the multiplexer scan (t02), the piezo test (t09), the noise test (t06) and the readout test
+(t05) were repeated on the plate; the last with knocks on the top face right above each
+module, which is the worst case for saturation and, with the modules underneath, a place
+that people hit. All of them passed (\cref{sec:plate-tests}).
+
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=0.86\linewidth]{../slides/progress-1/media/photos/plate-after.jpg}
+  \caption{The assembled plate from above, 24~December 2026. The nine modules, the four
+  discs and the four white foam feet are on the underside and are seen through the acrylic;
+  the dots and numbers on the top face mark the test points. The edge with the breadboard is
+  at the bottom.}
+  \label{fig:plate-photo}
+\end{figure}
+
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=0.86\linewidth]{../slides/progress-1/media/photos/wiring.jpg}
+  \caption{The electronics beside the plate: two breadboards with the multiplexer module and
+  the piezo input circuit, and the Discovery board. The edge of the plate is at the left.}
+  \label{fig:wiring-photo}
+\end{figure}
+
+\paragraph{Wiring faults found on the plate.} The repeated tests did not find every fault.
+The idle level of piezo input A2 was about \qty{94}{\count} lower than on the bench, which
+the piezo test accepts. The arrival-time test (t10) on 18~December showed what it meant:
+disc P2 was never the first to respond, not even to knocks beside it. A jumper wire of that
+channel was loose on the breadboard. With the wire reseated the idle level came back into
+line with the other channels, and P2 responded first to knocks near it (\cref{sec:t10}).
+One accelerometer, I5, later stopped delivering usable data for more than sixteen hours
+while it still answered on the bus; that fault is described in \cref{sec:i5-fault}.
+
+From then on the calibration and any trained model describe the plate as built. Moving a
+foot or changing its height, moving the place where a wire is taped to the base or the
+shape of its arc, and replacing or re-gluing a module or a disc all mean calibrating
+again.
+
+The multiplexer and the piezo input circuit are on the breadboards. \Cref{fig:breadboard}
+shows how one piezo input channel is laid out there.
+
+\sharedfig{\figBreadboard}{Breadboard layout of one piezo input channel: four rows and a
+free fifth one, between the supply rails and the shared $\vmid$ rail. The other three
+channels repeat the pattern along the board.}{fig:breadboard}
+
+\subsection{State of the modules}
+\label{sec:module-state}
+
+\Cref{tab:modules} lists which module is at which position.
+Module~2 was removed: it answered on the bus and accepted its configuration but delivered
+no samples, and the fault moved with the module when it was swapped to another channel
+(\cref{sec:t04}). The spare, module~9, took its place in the array. Modules~2 and~4 had been
+exchanged to locate the fault and were not exchanged back, so module~4 is at position I2
+and module~9 at I4. Positions are given in the numbering of
+\cref{tab:positions}; the logs up to 10~December use the older one, with the same number for
+the same multiplexer channel (\cref{sec:history-numbering}).
+
+\begin{table}[htbp]
+  \centering
+  \caption{Module at each sensor position, and its measured output rate (frames per second
+  over \qty{600}{\second}, from \logfile{2026-12-05_132410_t04.log}; nominal 400).}
+  \label{tab:modules}
+  \begin{tabular}{@{}lccccccccc@{}}
+    \toprule
+    Position & I0 & I1 & I2 & I3 & I4 & I5 & I6 & I7 & I8 \\
+    \midrule
+    Module & 0 & 1 & 4 & 3 & 9 & 5 & 6 & 7 & 8 \\
+    Rate (\unit{\per\second}) & 396.9 & 396.4 & 388.6 & 394.5 & 388.7 & 405.1 & 397.6 & 392.6 & 395.8 \\
+    Deviation (\unit{\percent}) & $-0.77$ & $-0.90$ & $-2.84$ & $-1.38$ & $-2.83$ & $+1.28$ & $-0.60$ & $-1.84$ & $-1.05$ \\
+    \bottomrule
+  \end{tabular}
+\end{table}

@@ -1,0 +1,1820 @@
+{
+  "meta": {
+    "generated_by": "slides/progress-1/tools/build_numbers.py",
+    "sources": [
+      "docs/bench/results/*.log",
+      "docs/bench/STATUS.md",
+      "docs/bench/tests/t09_piezo_dc.md",
+      "Final_Proposal_v2_EN.md",
+      "firmware/knock-bench/src/board.rs (pin map)",
+      "docs/app/benchmark1.md",
+      "host/live/README.md",
+      "docs/app/results/2026-12-16_152935_eval.json",
+      "slides/progress-1/data/manual.json (typed by hand; each entry names its source)"
+    ]
+  },
+  "logs": {
+    "t02": {
+      "log": "2026-12-05_131612_t02.log",
+      "result": "PASS",
+      "bus_hz": 400000,
+      "mux_address": "0x70",
+      "channels_ok": 8,
+      "channels": 8,
+      "chip_ids": [
+        "0xd1"
+      ],
+      "i8_at_0x69": true,
+      "0x68_absent_when_off": true
+    },
+    "t03": {
+      "log": "2026-12-05_131714_t03.log",
+      "result": "PASS",
+      "bus_hz": 400000,
+      "transfers": 1000000,
+      "seconds": 156,
+      "per_second": 6400,
+      "errors": 0,
+      "bus_recoveries": 0
+    },
+    "t04": {
+      "log": "2026-12-05_132410_t04.log",
+      "result": "PASS",
+      "period_ms": 20,
+      "duration_s": 600,
+      "rounds": 29999,
+      "loop_min_us": 13208,
+      "loop_avg_us": 14361,
+      "loop_max_us": 19357,
+      "frames": {
+        "I0": 238125,
+        "I1": 237836,
+        "I2": 233157,
+        "I3": 236670,
+        "I4": 233181,
+        "I5": 243056,
+        "I6": 238552,
+        "I7": 235556,
+        "I8": 237452
+      },
+      "dev_pct": {
+        "I0": -0.77,
+        "I1": -0.9,
+        "I2": -2.84,
+        "I3": -1.38,
+        "I4": -2.83,
+        "I5": 1.28,
+        "I6": -0.6,
+        "I7": -1.84,
+        "I8": -1.05
+      },
+      "dev_min_pct": -2.84,
+      "dev_max_pct": 1.28,
+      "max_fifo_level": 15,
+      "overflows": 0,
+      "i2c_errors": 0,
+      "sensors_with_no_frames": []
+    },
+    "t05": {
+      "bus_recoveries": 0,
+      "back_in_service": {},
+      "log": "2026-12-05_133609_t05_verbose.log",
+      "result": "FAIL",
+      "rates": {
+        "I0": 396.8,
+        "I1": 396.3,
+        "I2": 388.5,
+        "I3": 394.3,
+        "I4": 388.5,
+        "I5": 405.0,
+        "I6": 397.6,
+        "I7": 392.5,
+        "I8": 395.8
+      },
+      "rate_min": 388.5,
+      "rate_max": 405.0,
+      "limit_pct": 4,
+      "knocks": 41,
+      "saturated_knocks": 1,
+      "saturation_limit_g": 15.5,
+      "reinitialised": 0,
+      "worst_peak_g": 23.09,
+      "worst_sensor": "I6",
+      "i2c_errors": 0,
+      "first_knock_without_data": null
+    },
+    "t06": {
+      "log": "2026-12-05_165445_t06.log",
+      "result": "PASS",
+      "seconds": 60,
+      "median_mg": 4.51,
+      "sensors": 9,
+      "noisiest": "I1",
+      "noisiest_mg": 4.76,
+      "threshold_mg": 22.6,
+      "table_reference_mg": 3.23
+    },
+    "t09": {
+      "log": "2026-12-09_163206_t09.log",
+      "result": null,
+      "spikes_per_second": [],
+      "spike_largest_counts": [],
+      "trigger_counts": 60,
+      "armed_before_first_knock_s": 3.9277640000000007,
+      "channels_at_adc_rail": [
+        "A0",
+        "A2"
+      ],
+      "sample_rate": 100006,
+      "idle_counts": [
+        1908.2,
+        1908.5,
+        1894.3,
+        1893.3
+      ],
+      "idle_mv": [
+        1538,
+        1538,
+        1526,
+        1525
+      ],
+      "idle_rms": [
+        2.47,
+        2.48,
+        1.03,
+        2.43
+      ],
+      "idle_limit_counts": [
+        1900,
+        150
+      ],
+      "rms_limit_counts": 8,
+      "idle_checks_passed": 8,
+      "idle_checks": 8,
+      "knocks": 13,
+      "knocks_at_adc_rail": 3
+    },
+    "t09_pass": {
+      "log": "2026-12-09_164852_t09.log",
+      "result": "PASS",
+      "spikes_per_second": [],
+      "spike_largest_counts": [],
+      "trigger_counts": 60,
+      "armed_before_first_knock_s": 2.9748300000000008,
+      "channels_at_adc_rail": [
+        "A0",
+        "A1",
+        "A3"
+      ],
+      "sample_rate": 100006,
+      "idle_counts": [
+        1908.0,
+        1908.3,
+        1894.2,
+        1893.1
+      ],
+      "idle_mv": [
+        1538,
+        1538,
+        1526,
+        1525
+      ],
+      "idle_rms": [
+        2.52,
+        2.52,
+        1.44,
+        2.43
+      ],
+      "idle_limit_counts": [
+        1900,
+        150
+      ],
+      "rms_limit_counts": 8,
+      "idle_checks_passed": 8,
+      "idle_checks": 8,
+      "knocks": 7,
+      "knocks_at_adc_rail": 3
+    },
+    "t04_first": {
+      "log": "2026-12-03_t04_full.log",
+      "result": "PASS",
+      "period_ms": 20,
+      "duration_s": 600,
+      "rounds": 29999,
+      "loop_min_us": 11814,
+      "loop_avg_us": 13000,
+      "loop_max_us": 16344,
+      "frames": {
+        "I0": 237735,
+        "I1": 237963,
+        "I2": 0,
+        "I3": 235416,
+        "I4": 233061,
+        "I5": 242925,
+        "I6": 238500,
+        "I7": 236577,
+        "I8": 237380
+      },
+      "dev_pct": {
+        "I0": -0.94,
+        "I1": -0.84,
+        "I2": -100.0,
+        "I3": -1.9,
+        "I4": -2.88,
+        "I5": 1.23,
+        "I6": -0.62,
+        "I7": -1.42,
+        "I8": -1.08
+      },
+      "dev_min_pct": -100.0,
+      "dev_max_pct": 1.23,
+      "max_fifo_level": 13,
+      "overflows": 0,
+      "i2c_errors": 0,
+      "sensors_with_no_frames": [
+        "I2"
+      ]
+    },
+    "t05_first": {
+      "bus_recoveries": 0,
+      "back_in_service": {},
+      "log": "2026-12-04_t05_breadboard.log",
+      "result": "PASS",
+      "rates": {
+        "I0": 396.8,
+        "I1": 396.3,
+        "I2": 388.6,
+        "I3": 394.4,
+        "I4": 388.6,
+        "I5": 405.3,
+        "I6": 397.6,
+        "I7": 392.7,
+        "I8": 395.8
+      },
+      "rate_min": 388.6,
+      "rate_max": 405.3,
+      "limit_pct": 4,
+      "knocks": 73,
+      "saturated_knocks": 0,
+      "saturation_limit_g": 15.5,
+      "reinitialised": null,
+      "worst_peak_g": 11.81,
+      "worst_sensor": "I8",
+      "i2c_errors": 57,
+      "first_knock_without_data": 18
+    },
+    "t05_last": {
+      "bus_recoveries": 1,
+      "back_in_service": {
+        "I4": 1.05,
+        "I3": 2.35
+      },
+      "log": "2026-12-09_164726_t05_verbose.log",
+      "result": "PASS",
+      "rates": {
+        "I0": 397.0,
+        "I1": 396.5,
+        "I2": 388.6,
+        "I3": 394.5,
+        "I4": 388.7,
+        "I5": 405.3,
+        "I6": 397.7,
+        "I7": 392.5,
+        "I8": 395.8
+      },
+      "rate_min": 388.6,
+      "rate_max": 405.3,
+      "limit_pct": 4,
+      "knocks": 9,
+      "saturated_knocks": 0,
+      "saturation_limit_g": 15.5,
+      "reinitialised": 2,
+      "worst_peak_g": 18.82,
+      "worst_sensor": "I1",
+      "i2c_errors": 3,
+      "first_knock_without_data": 2
+    }
+  },
+  "plate": {
+    "t02": {
+      "log": "2026-12-16_111329_t02_glued.log",
+      "result": "PASS",
+      "bus_hz": 400000,
+      "mux_address": "0x70",
+      "channels_ok": 8,
+      "channels": 8,
+      "chip_ids": [
+        "0xd1"
+      ],
+      "i8_at_0x69": true,
+      "0x68_absent_when_off": true
+    },
+    "t09": {
+      "log": "2026-12-16_111424_t09_glued.log",
+      "result": null,
+      "spikes_per_second": [
+        232,
+        221,
+        0,
+        227
+      ],
+      "spike_largest_counts": [
+        67,
+        83,
+        42,
+        90
+      ],
+      "trigger_counts": 60,
+      "armed_before_first_knock_s": 11.094417999999997,
+      "channels_at_adc_rail": [
+        "A0",
+        "A1",
+        "A3"
+      ],
+      "sample_rate": 100010,
+      "idle_counts": [
+        1909.2,
+        1909.2,
+        1800.5,
+        1893.4
+      ],
+      "idle_mv": [
+        1538,
+        1538,
+        1451,
+        1525
+      ],
+      "idle_rms": [
+        2.63,
+        2.53,
+        2.22,
+        2.5
+      ],
+      "idle_limit_counts": [
+        1900,
+        150
+      ],
+      "rms_limit_counts": 8,
+      "idle_checks_passed": 8,
+      "idle_checks": 8,
+      "knocks": 4,
+      "knocks_at_adc_rail": 4
+    },
+    "t06": {
+      "log": "2026-12-16_111549_t06_glued.log",
+      "result": "PASS",
+      "seconds": 60,
+      "median_mg": 4.56,
+      "sensors": 9,
+      "noisiest": "I2",
+      "noisiest_mg": 4.99,
+      "threshold_mg": 22.8,
+      "table_reference_mg": 3.08
+    },
+    "t05": {
+      "bus_recoveries": 0,
+      "back_in_service": {},
+      "log": "2026-12-16_112517_t05_verbose_glued.log",
+      "result": "PASS",
+      "rates": {
+        "I0": 396.6,
+        "I1": 396.3,
+        "I2": 388.6,
+        "I3": 394.4,
+        "I4": 388.5,
+        "I5": 405.0,
+        "I6": 397.5,
+        "I7": 392.3,
+        "I8": 395.5
+      },
+      "rate_min": 388.5,
+      "rate_max": 405.0,
+      "limit_pct": 4,
+      "knocks": 9,
+      "saturated_knocks": 0,
+      "saturation_limit_g": 15.5,
+      "reinitialised": 0,
+      "worst_peak_g": 15.2,
+      "worst_sensor": "I7",
+      "i2c_errors": 0,
+      "first_knock_without_data": null
+    }
+  },
+  "eval": {
+    "source": "docs/app/results/2026-12-16_152935_eval.json",
+    "started": "2026-12-16 15:29:35",
+    "per_zone": 10,
+    "order": "shuffled",
+    "settings": {
+      "thr_mg": 300.0,
+      "ratio": 1.05,
+      "gains": [
+        1.089,
+        1.078,
+        1.125,
+        0.98,
+        0.954,
+        0.996,
+        0.878,
+        0.955,
+        1.212
+      ]
+    },
+    "watchdog_restarts": 0,
+    "skipped": 0,
+    "redone": 0,
+    "ignored_hits": 0,
+    "bad_lines": 2,
+    "knocks": 90,
+    "correct": 84,
+    "uncertain": 4,
+    "wrong": 2,
+    "confusion": [
+      [
+        9,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        10,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        10,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        9,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        0,
+        7,
+        1,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        0,
+        0,
+        10,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        10,
+        0,
+        0
+      ],
+      [
+        1,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        9,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        10
+      ]
+    ],
+    "uncertain_by_zone": [
+      1,
+      0,
+      0,
+      1,
+      2,
+      0,
+      0,
+      0,
+      0
+    ],
+    "mean_error_cm_stated": 0.23255813953488372,
+    "saturated_knocks": 0
+  },
+  "manual": {
+    "about": "Values typed by hand, because the files they come from are recordings that stay out of the repository (data/ is ignored by git). tools/build_numbers.py reads this file; tests/test_numbers.py checks its arithmetic. Change a value here only together with its source.",
+    "t07": {
+      "source": "T7 on the assembled plate, 16 December 2026: output of `capture.py --mode gain-solve` as written down by the operator. Recordings: data/bench/t07-20261216/ (11 files of 20 knocks, gain-solve.png), not in the repository.",
+      "date": "2026-12-16",
+      "files": 11,
+      "files_used": 10,
+      "knocks_per_file": 20,
+      "discarded": "Two of the 11 recordings are I5 runs. The person who recorded them confirmed on 17 December that the later one (14:59) is the I5 run; the earlier one (14:46) is discarded.",
+      "gains_solver": [
+        1.089,
+        1.078,
+        1.125,
+        0.713,
+        0.954,
+        0.996,
+        0.878,
+        0.955,
+        1.212
+      ],
+      "largest_cv_pct": 29.3,
+      "i3_response_mg": 4222.5,
+      "centre_after_calibration": {
+        "i0_over_i4": 1.021,
+        "i2_over_i6": 1.246,
+        "corner_spread_pct": 38.7
+      },
+      "result": "FAIL",
+      "i3_note": "The knock point of the I3 run was too close to the module: the largest response of the nine, so the smallest gain.",
+      "rerun_note": "Solved again on 17 December from the ten recordings (I5 from the confirmed 14:59 file, I8 from the 14:49 file, centre from the 14:50 file): the centre numbers come out as 1.021, 1.246 and a corner spread of 39.0 %, the largest CV as 29.3 %, and the gains as 1.093, 1.082, 1.129, 0.715, 0.957, 0.969, 0.881, 0.958, 1.216. Eight are within 0.004 of the list above; I5 is 0.969, and the reported 0.996 is not reproduced."
+    },
+    "live": {
+      "source": "First runs of knock_live on the assembled plate, 16 December 2026: host logs in data/live/run-20261216/ (six files, not in the repository). Every log repeats the firmware's settings line every 5 s. The knocks of the sessions below were free knocks: where each one landed is not recorded, so only the share of `HIT:?` can be read from them.",
+      "date": "2026-12-16",
+      "sessions": [
+        {
+          "started": "15:10:49",
+          "ratio": 1.3,
+          "gains": "solver",
+          "hits": 38,
+          "uncertain": 23
+        },
+        {
+          "started": "15:13:54",
+          "ratio": 1.2,
+          "gains": "solver",
+          "hits": 52,
+          "uncertain": 33
+        },
+        {
+          "started": "15:48:49",
+          "ratio": 1.05,
+          "gains": "board_now",
+          "hits": 29,
+          "uncertain": 3
+        }
+      ],
+      "status_lines": "sensors=111111111 i2c_errors=0 bus_recoveries=0 reinits=0 on every status line of five of the six logs; no `restarted by the watchdog` line in any",
+      "partial_start": "The log started 15:13:12 holds one start (the first with ratio 1.20) after which the status line read sensors=100000001 for at least 15 s: only I0 and I8 were being read, which is what the firmware does when the multiplexer does not answer at start-up. After the next start all nine were read. Cause not recorded.",
+      "seen_by_the_operator": "No HIT without a knock while the plate was left alone; one HIT per knock. Observed, not counted."
+    },
+    "board_now": {
+      "source": "Settings line of the last log of 16 December (started 15:48:49); these are the settings for the demo.",
+      "thr_mg": 300.0,
+      "ratio": 1.05,
+      "gains": [
+        1.089,
+        1.078,
+        1.125,
+        0.98,
+        1.005,
+        0.996,
+        0.878,
+        0.955,
+        1.212
+      ]
+    },
+    "feature_study": {
+      "source": "Analysis of 17 December 2026 on the raw windows of the T7 recordings (data/bench/t07-20261216/, not in the repository), with a study script that is not in the repository either. Counts computed on 17 December by running that script on the ten recordings in use.",
+      "date": "2026-12-17",
+      "knocks": 200,
+      "files": 10,
+      "what": "No gains; the sensor with the largest value wins; no ratio guard unless stated. Zone of a knock = the sensor its run belongs to. The ten runs are the nine sensor runs (knocks 2 cm beside the sensor; the later of the two I5 recordings) and the centre run (knocks on the centre mark, above I8), counted as zone 8.",
+      "correct": {
+        "peak_whole_window": 158,
+        "energy_whole_window": 179,
+        "energy_first_4_samples": 196
+      },
+      "early_window_samples": 4,
+      "own_sensor_peak_within_3_samples": 188,
+      "correct_one_sample_late": 126,
+      "one_sample_late_note": "Energy over samples 1 to 4 instead of 0 to 3: the same four-sample window, started one sample after the trigger sample. docs/app/benchmark1.md gives 131 for the 220 knocks that include the discarded recording.",
+      "energy_guard": {
+        "ratio": 1.2,
+        "correct": 175,
+        "uncertain": 25,
+        "wrong": 0,
+        "note": "Energy over the first 4 samples, answered only if the largest is at least 1.2 times the second. The firmware's early RMS uses 1.10 on the RMS, which is 1.21 on the energy."
+      },
+      "with_the_discarded_recording": "With the discarded I5 recording included (220 knocks): 167, 197 and 216 right, own peak within 3 samples in 208.",
+      "cautions": [
+        "The early window was chosen on these same 200 knocks: there is no held-out set.",
+        "Knocks beside the sensors only, not between them or near the edges.",
+        "The result depends on where the window starts: one sample later it names 126 of 200, and the sensors' windows are aligned to about one sample only.",
+        "Computed on a PC from recordings. The feature is in the firmware, switched off, and has not run on the board."
+      ]
+    }
+  },
+  "status": {
+    "t09": {
+      "source": "docs/bench/STATUS.md, notes on t09 (9 December 2026): the measurements before the t09 logs were kept",
+      "before_mv": [
+        1048,
+        1050,
+        1010,
+        1032
+      ],
+      "after_counts": [
+        1908.1,
+        1908.4,
+        1894.3,
+        1893.2
+      ],
+      "after_mv": [
+        1538,
+        1538,
+        1526,
+        1525
+      ],
+      "after_rms_counts": [
+        2.3,
+        2.6
+      ],
+      "c_pf_range": [
+        "5",
+        "6"
+      ],
+      "r_adc_mohm_range": [
+        "1.7",
+        "2"
+      ],
+      "c_first_network_pf": 4.9,
+      "c_present_network_pf": 5.9,
+      "idle_limit_counts": [
+        1900,
+        150
+      ],
+      "highpass_hz_quoted": [
+        53,
+        160
+      ],
+      "highpass_hz_before_quoted": [
+        5,
+        16
+      ],
+      "disc_nf_assumed": [
+        10,
+        30
+      ],
+      "divider_ua_quoted": 165,
+      "charger": {
+        "old_pp_counts": 56,
+        "old_rms_counts": 14,
+        "rms_counts": [
+          6.13,
+          5.63,
+          8.74,
+          5.24
+        ],
+        "rms_limit_counts": 8,
+        "trigger_counts": 60,
+        "false_triggers": 22,
+        "false_trigger_seconds": 60,
+        "peak_counts": [
+          50,
+          80
+        ],
+        "battery_rms_counts": [
+          2.3,
+          2.6
+        ]
+      }
+    },
+    "t00": {
+      "source": "docs/bench/STATUS.md, notes on t09; no t00 log is committed",
+      "piezo_mv": [
+        1594,
+        1601
+      ]
+    },
+    "modules": {
+      "module_out": 2,
+      "spare_in": 9,
+      "old_limit_pct": 2,
+      "new_limit_pct": 4,
+      "no_spare_left": true
+    },
+    "bus": {
+      "timeout_ms_400k": 100,
+      "old_cost_per_sensor_ms": 250,
+      "old_round_s": 2.25,
+      "watchdog_s": 2,
+      "setup_ns_80mhz": 100,
+      "setup_ns_16mhz": 500
+    },
+    "spikes": {
+      "source": "docs/bench/STATUS.md, note of 10 December 2026 on t09",
+      "false_knocks": 94,
+      "false_knock_seconds": 64,
+      "trigger_samples": 3,
+      "source_known": false
+    }
+  },
+  "t09_page": {
+    "source": "docs/bench/tests/t09_piezo_dc.md, section 'Why the bias is 100 kΩ'",
+    "c_pf_range": [
+      "5",
+      "6"
+    ],
+    "r_adc_mohm_range": [
+      "1.7",
+      "2"
+    ],
+    "measured_first_mv": [
+      1048,
+      1050,
+      1010,
+      1032
+    ],
+    "measured_first_mean_v": 1.035,
+    "c_pf": 5.7,
+    "r_adc_mohm": 1.75,
+    "first_estimate_v": 1.05,
+    "full_model_first_v": 0.98,
+    "full_model_first_below_pct": 6,
+    "full_model_present_v": 1.54,
+    "full_model_present_counts": 1907,
+    "fit_first": {
+      "r_adc_mohm": 2.04,
+      "c_pf": 4.9
+    },
+    "fit_present": {
+      "r_adc_mohm": 1.68,
+      "c_pf": 5.9
+    }
+  },
+  "design": {
+    "plate_cm": [
+      30,
+      20
+    ],
+    "plate_mm": 2,
+    "cell_cm": [
+      10,
+      6.67
+    ],
+    "plate_mass_g": 140,
+    "piezo_xy_cm": [
+      "13",
+      "5"
+    ],
+    "piezo_xy_first_cm": [
+      "5",
+      "3.33"
+    ],
+    "sensors": 9,
+    "odr_hz": 400,
+    "frame_bytes": 6,
+    "bus_load_pct_estimate": [
+      60,
+      70
+    ],
+    "readout_period_ms": 20,
+    "fifo_frames": 170,
+    "fifo_ms": 425,
+    "adc_ks_per_channel": 100,
+    "baud": 921600,
+    "vmid_v": 1.65,
+    "divider_kohm": [
+      10,
+      10
+    ],
+    "decoupling": {
+      "uf": 10,
+      "nf": 100
+    },
+    "bias_kohm": 100,
+    "series_kohm": 10,
+    "filter_nf": 1,
+    "filter_corner_khz_quoted": 16,
+    "clamp_v": [
+      -0.65,
+      3.95
+    ],
+    "first_bias_mohm": 1,
+    "first_divider_kohm": [
+      100,
+      100
+    ],
+    "accel_window_ms": [
+      -10,
+      37.5
+    ],
+    "accel_window_samples": [
+      4,
+      16
+    ],
+    "piezo_window_ms": [
+      -1,
+      10
+    ],
+    "guard_r": [
+      1.2,
+      1.5
+    ],
+    "floor_cm_quoted": 3.2,
+    "accuracy_criterion_pct": 95,
+    "latency_criterion_ms": 100,
+    "b2_target_cm": 2,
+    "test_grid": [
+      7,
+      5
+    ],
+    "test_grid_x_cm": [
+      -12.0,
+      -8.0,
+      -4.0,
+      0.0,
+      4.0,
+      8.0,
+      12.0
+    ],
+    "test_grid_y_cm": [
+      -8.0,
+      -4.0,
+      0.0,
+      4.0,
+      8.0
+    ],
+    "test_points": 35,
+    "knocks_per_point": 15,
+    "dataset_knocks": 525,
+    "sensor_spacing_cm": [
+      6.7,
+      10
+    ],
+    "refractory_ms": 300,
+    "t7_spread_limit_pct": 10,
+    "supply_v": 3.3,
+    "adc_bits": 12
+  },
+  "benchmark1": {
+    "firmware": {
+      "source": "docs/app/benchmark1.md",
+      "version": "0.2.0",
+      "default_feature": "peak",
+      "gains_peak": [
+        1.089,
+        1.078,
+        1.125,
+        0.98,
+        1.005,
+        0.996,
+        0.878,
+        0.955,
+        1.212
+      ],
+      "early_rms": {
+        "default": false,
+        "run_on_the_board": false,
+        "samples": 4,
+        "window_ms": 10,
+        "guard_ratio": 1.1,
+        "gains": "all 1.0",
+        "study_as_the_page_states_it": {
+          "knocks": 200,
+          "peak_whole_window": 158,
+          "energy_first_4_samples": 196,
+          "guard": {
+            "ratio": 1.2,
+            "correct": 175,
+            "uncertain": 25,
+            "wrong": 0
+          }
+        }
+      },
+      "trigger_mg": 300.0,
+      "guard_ratio": 1.05,
+      "refractory_ms": 300,
+      "window_after_ms": 37.5,
+      "latency_quoted_ms": {
+        "rest_of_window": 37.5,
+        "rest_of_window_samples": 15,
+        "sensor_skew_max": 2.5,
+        "wait_for_round_max": 20,
+        "hit_line": 0.07,
+        "hit_line_bytes": 6,
+        "best": 51,
+        "typical": 63,
+        "worst": 80
+      }
+    },
+    "host": {
+      "source": "host/live/README.md",
+      "latency_median_ms": [
+        4,
+        5
+      ],
+      "latency_max_ms": 9,
+      "latency_measured_with_display": false
+    }
+  },
+  "layout": {
+    "source": "figures/plate-layout.tex",
+    "piezo_xy_cm": [
+      "13",
+      "5"
+    ],
+    "piezo_xy_cm_proposal": [
+      "13",
+      "5"
+    ],
+    "foot_cm": "2.5",
+    "foot_inset_cm": "0.5"
+  },
+  "calc": {
+    "bus_payload_bytes_per_s": 21600,
+    "bus_capacity_bytes_per_s": 44444.444444444445,
+    "bus_payload_pct": 48.6,
+    "bus_payload_pct_800hz": 97.2,
+    "loop_avg_pct_of_period": 71.805,
+    "fifo_frames": 170,
+    "fifo_ms": 425.0,
+    "rate_min_hz": 388.64,
+    "rate_max_hz": 405.11999999999995,
+    "vmid_v": 1.65,
+    "divider_ua": 165.0,
+    "highpass_hz": [
+      53.05164769729845,
+      159.15494309189535
+    ],
+    "lowpass_khz": 15.915494309189533,
+    "clamp_v": [
+      -0.65,
+      3.95
+    ],
+    "diode_drop_v": 0.6500000000000004,
+    "spike_v": 30.0,
+    "spike_ma": 2.605,
+    "r_adc_mohm": 1.7543859649122808,
+    "r_adc_mohm_range": [
+      1.6666666666666667,
+      2.0
+    ],
+    "idle_first_estimate_v": 1.0509554140127388,
+    "idle_before_v": 0.9765047049772149,
+    "idle_after_v": 1.536169816590634,
+    "idle_after_counts": 1906.2470905874686,
+    "idle_before_mean_v": 1.035,
+    "idle_after_mean_v": 1.53175,
+    "r_adc_fit_first_mohm": 2.036341463414634,
+    "r_adc_fit_present_mohm": 1.6839534883720935,
+    "c_fit_first_pf": 4.910767756617559,
+    "c_fit_present_pf": 5.938406297472723,
+    "mv_per_count": 0.8058608058608059,
+    "floor_cm": 3.227571038198187,
+    "latency": {
+      "rest_of_window_ms": 37.5,
+      "sensor_skew_max_ms": 2.5,
+      "wait_for_round_max_ms": 20,
+      "loop_min_ms": 13.208,
+      "loop_max_ms": 19.357,
+      "hit_line_ms": 0.06510416666666667,
+      "firmware_best_ms": 50.77310416666666,
+      "firmware_worst_ms": 79.42210416666667,
+      "left_after_firmware_worst_ms": 20.57789583333333
+    },
+    "guard": {
+      "r1.2_s6.7": {
+        "r": 1.2,
+        "spacing_cm": 6.7,
+        "accept_within_cm": 2.7459016393442623,
+        "uncertain_band_cm": 1.2081967213114755
+      },
+      "r1.2_s10": {
+        "r": 1.2,
+        "spacing_cm": 10,
+        "accept_within_cm": 4.098360655737705,
+        "uncertain_band_cm": 1.8032786885245908
+      },
+      "r1.5_s6.7": {
+        "r": 1.5,
+        "spacing_cm": 6.7,
+        "accept_within_cm": 2.0615384615384618,
+        "uncertain_band_cm": 2.5769230769230766
+      },
+      "r1.5_s10": {
+        "r": 1.5,
+        "spacing_cm": 10,
+        "accept_within_cm": 3.076923076923077,
+        "uncertain_band_cm": 3.846153846153846
+      }
+    },
+    "dilution": {
+      "first_xy_cm": [
+        5.0,
+        3.3333333333333335
+      ],
+      "now_xy_cm": [
+        13.0,
+        5.0
+      ],
+      "median_first": 8.207936500966666,
+      "median_now": 1.547015486237413,
+      "points": 35
+    },
+    "plate": {
+      "trigger_mg": 300.0,
+      "trigger_over_median_noise": 65.78947368421053,
+      "trigger_over_noisiest": 60.12024048096192,
+      "a2_idle_drop_counts": 93.79999999999995
+    },
+    "eval": {
+      "accuracy": 0.9333333333333333,
+      "accuracy_answered": 0.9767441860465116,
+      "answered": 86,
+      "interval95": [
+        0.8620973805849326,
+        0.9690904934496107
+      ],
+      "mean_error_cm": 0.23255813953488372,
+      "zone_right": [
+        9,
+        10,
+        10,
+        9,
+        7,
+        10,
+        10,
+        9,
+        10
+      ],
+      "weakest_zone": 4,
+      "second_over_largest": {
+        "min": 0.46392609085773157,
+        "median": 0.7334769297841945,
+        "max": 0.9967571462887339
+      },
+      "replay_by_ratio": {
+        "1.05": {
+          "correct": 84,
+          "uncertain": 4,
+          "wrong": 2
+        },
+        "1.20": {
+          "correct": 74,
+          "uncertain": 16,
+          "wrong": 0
+        },
+        "1.30": {
+          "correct": 58,
+          "uncertain": 32,
+          "wrong": 0
+        }
+      },
+      "replay_board_now": {
+        "correct": 86,
+        "uncertain": 3,
+        "wrong": 1
+      },
+      "gains_changed_since": [
+        "I4"
+      ],
+      "gains_set_by_hand": [
+        "I3",
+        "I4"
+      ]
+    },
+    "t07": {
+      "knocks": 200,
+      "i0_i4_off_pct": 2.0999999999999908,
+      "i2_i6_off_pct": 24.6
+    },
+    "study": {
+      "share": {
+        "peak_whole_window": 0.79,
+        "energy_whole_window": 0.895,
+        "energy_first_4_samples": 0.98
+      },
+      "early_window_ms": 10.0,
+      "peak_within_ms": 5.0,
+      "peak_within_share": 0.94,
+      "one_sample_late_share": 0.63
+    }
+  },
+  "tables": {
+    "overview": [
+      [
+        "",
+        "Benchmark 1 — Zone classification",
+        "Benchmark 2 — Continuous localization"
+      ],
+      [
+        "Question",
+        "Which of the 3 × 3 cells was knocked?",
+        "What is the knock position (x, y) in cm?"
+      ],
+      [
+        "Principle",
+        "Nearest sensor (largest vibration amplitude)",
+        "Amplitude model, piezo arrival times, and data-driven regression"
+      ],
+      [
+        "Output",
+        "Discrete: one of 9 zones → a preset avatar action",
+        "Continuous: a point on the plate → ripple plus avatar gaze/pointing"
+      ],
+      [
+        "Computed on",
+        "STM32 (real time)",
+        "Laptop (Python); the best simple method optionally ported to the STM32"
+      ]
+    ],
+    "bom": [
+      {
+        "item": "B-L475E-IOT01A Discovery kit",
+        "qty": "1",
+        "bought": true
+      },
+      {
+        "item": "Acrylic sheet, 30 × 20 cm, 2 mm",
+        "qty": "1",
+        "bought": true
+      },
+      {
+        "item": "GY-BMI160 6-DoF modules",
+        "qty": "10 (9 + 1 spare)",
+        "bought": true
+      },
+      {
+        "item": "TCA9548A I2C multiplexer module",
+        "qty": "1 (+1 spare)",
+        "bought": true
+      },
+      {
+        "item": "Dupont wire, female–female, 30 cm",
+        "qty": "~40",
+        "bought": true
+      },
+      {
+        "item": "Dupont wire, male–male / male–female, 10–20 cm",
+        "qty": "~20",
+        "bought": true
+      },
+      {
+        "item": "Half-size breadboard",
+        "qty": "1",
+        "bought": true
+      },
+      {
+        "item": "Piezo discs, Φ27 mm bare brass",
+        "qty": "6 (4 + 2 spare)",
+        "bought": true
+      },
+      {
+        "item": "Stranded wire 26 AWG, red + black, ~3 m each",
+        "qty": "6 m",
+        "bought": true
+      },
+      {
+        "item": "Metal-film resistors: 1 MΩ, 10 kΩ, 100 kΩ",
+        "qty": "6, 6, 4",
+        "bought": true
+      },
+      {
+        "item": "Capacitors: 10 µF electrolytic, 100 nF ceramic, 1 nF ceramic",
+        "qty": "2, 4, 6",
+        "bought": true
+      },
+      {
+        "item": "1N4148 switching diodes, through-hole",
+        "qty": "10 (8 used)",
+        "bought": true
+      },
+      {
+        "item": "1 × 40 male pin headers, 2.54 mm",
+        "qty": "2 strips",
+        "bought": true
+      },
+      {
+        "item": "Nylon cable ties CV-150",
+        "qty": "100",
+        "bought": true
+      },
+      {
+        "item": "Cyanoacrylate glue, Kapton / electrical tape, thin double-sided tape",
+        "qty": "—",
+        "bought": true
+      },
+      {
+        "item": "EVA foam feet",
+        "qty": "4",
+        "bought": true
+      },
+      {
+        "item": "Micro-USB cable",
+        "qty": "1",
+        "bought": true
+      },
+      {
+        "item": "Multimeter",
+        "qty": "1",
+        "bought": true
+      },
+      {
+        "item": "Soldering iron, solder, heat shrink, flush cutters",
+        "qty": "—",
+        "bought": false
+      },
+      {
+        "item": "USB logic analyzer, 8-ch 24 MHz",
+        "qty": "1",
+        "bought": false
+      }
+    ],
+    "tests": [
+      {
+        "id": "T1",
+        "name": "Incoming module check",
+        "criterion": "All return 0xD1"
+      },
+      {
+        "id": "T2",
+        "name": "Multiplexer + I8",
+        "criterion": "Channels 0–7 each show 0x68; 0x69 (I8) and 0x70 always visible"
+      },
+      {
+        "id": "T3",
+        "name": "Bus integrity",
+        "criterion": "0 errors (fallback: 100 kHz, or remove duplicate pull-ups if the trunk is over-pulled)"
+      },
+      {
+        "id": "T4",
+        "name": "Throughput",
+        "criterion": "No FIFO overflow at 400 Hz"
+      },
+      {
+        "id": "T5",
+        "name": "Configuration and saturation",
+        "criterion": "ODR correct; peaks below ±16 g"
+      },
+      {
+        "id": "T6",
+        "name": "Noise floor",
+        "criterion": "Thresholds ≥ 5σ"
+      },
+      {
+        "id": "T7",
+        "name": "Gain calibration",
+        "criterion": "Spread after calibration < 10 %"
+      },
+      {
+        "id": "T8",
+        "name": "Mounting comparison",
+        "criterion": "Pick the higher, more repeatable amplitude"
+      },
+      {
+        "id": "T9",
+        "name": "Piezo front end",
+        "criterion": "VMID = 1.65 ± 0.05 V; idle ≈ 1900 counts (1.53 V) while sampling; clamps hold; pin stays within injected-current limits"
+      },
+      {
+        "id": "T10",
+        "name": "Piezo timing sanity",
+        "criterion": "Nearest piezo fires first; center knock gives symmetric arrivals; v_eff estimated"
+      },
+      {
+        "id": "T11",
+        "name": "Ring-down",
+        "criterion": "Sets the refractory period"
+      },
+      {
+        "id": "T12",
+        "name": "Latency, false triggers and table-bump rejection",
+        "criterion": "≤ 100 ms; ~0 false triggers / 10 min; table bumps rejected"
+      },
+      {
+        "id": "T13",
+        "name": "Soak and recovery",
+        "criterion": "No hang; I2C bus recovery (9 SCL pulses + re-init) restores operation"
+      },
+      {
+        "id": "T14",
+        "name": "Power",
+        "criterion": "Well within the board's regulator budget"
+      }
+    ],
+    "pins": [
+      {
+        "function": "I2C1 (BMI160s + TCA9548A)",
+        "pins": "SCL = PB8, SDA = PB9",
+        "net": "Arduino D15 / D14"
+      },
+      {
+        "function": "I2C2 (onboard LSM6DSL, 0x6A)",
+        "pins": "SCL = PB10, SDA = PB11",
+        "net": "internal sensor bus"
+      },
+      {
+        "function": "USART1 (ST-LINK virtual COM port)",
+        "pins": "TX = PB6, RX = PB7",
+        "net": "ST-LINK"
+      },
+      {
+        "function": "LED2 (green)",
+        "pins": "PB14, active high",
+        "net": "LD2"
+      },
+      {
+        "function": "User button (blue)",
+        "pins": "PC13, active low",
+        "net": "B2"
+      },
+      {
+        "function": "Piezo ADC inputs A0..A3",
+        "pins": "PC5, PC4, PC3, PC2",
+        "net": "Arduino A0..A3"
+      },
+      {
+        "function": "Spare pin (logic-analyzer probe of t04)",
+        "pins": "PD14",
+        "net": "Arduino D2"
+      }
+    ],
+    "gains": {
+      "sensors": [
+        "I0",
+        "I1",
+        "I2",
+        "I3",
+        "I4",
+        "I5",
+        "I6",
+        "I7",
+        "I8"
+      ],
+      "rows": [
+        {
+          "label": "T7 solver",
+          "values": [
+            "1.089",
+            "1.078",
+            "1.125",
+            "0.713",
+            "0.954",
+            "0.996",
+            "0.878",
+            "0.955",
+            "1.212"
+          ],
+          "changed": [
+            false,
+            false,
+            false,
+            false,
+            false,
+            false,
+            false,
+            false,
+            false
+          ]
+        },
+        {
+          "label": "Evaluated, 15:29",
+          "values": [
+            "1.089",
+            "1.078",
+            "1.125",
+            "0.980",
+            "0.954",
+            "0.996",
+            "0.878",
+            "0.955",
+            "1.212"
+          ],
+          "changed": [
+            false,
+            false,
+            false,
+            true,
+            false,
+            false,
+            false,
+            false,
+            false
+          ]
+        },
+        {
+          "label": "On the board now",
+          "values": [
+            "1.089",
+            "1.078",
+            "1.125",
+            "0.980",
+            "1.005",
+            "0.996",
+            "0.878",
+            "0.955",
+            "1.212"
+          ],
+          "changed": [
+            false,
+            false,
+            false,
+            false,
+            true,
+            false,
+            false,
+            false,
+            false
+          ]
+        }
+      ]
+    }
+  },
+  "tests": {
+    "T1": {
+      "state": "run",
+      "text": "On the board; no log saved",
+      "source": "STATUS.md, sensor bus notes"
+    },
+    "T2": {
+      "state": "pass",
+      "text": "8 channels and I8 found, also after gluing",
+      "source": "2026-12-05_131612_t02.log, 2026-12-16_111329_t02_glued.log"
+    },
+    "T3": {
+      "state": "pass",
+      "text": "0 errors in 1 000 000 transfers",
+      "source": "2026-12-05_131714_t03.log"
+    },
+    "T4": {
+      "state": "pass",
+      "text": "0 overflows in 10 min",
+      "source": "2026-12-05_132410_t04.log"
+    },
+    "T5": {
+      "state": "pass",
+      "text": "On the plate: 0 of 9 hard knocks saturated; worst 15.2 g",
+      "source": "2026-12-16_112517_t05_verbose_glued.log"
+    },
+    "T6": {
+      "state": "pass",
+      "text": "On the plate: median 4.56 mg, noisiest 4.99 mg",
+      "source": "2026-12-16_111549_t06_glued.log"
+    },
+    "T7": {
+      "state": "fail",
+      "text": "Run on the plate; corner spread 38.7 %, limit 10 %",
+      "source": "slides/progress-1/data/manual.json (recordings not in the repository)"
+    },
+    "T8": {
+      "state": "todo",
+      "text": "Not run: no spare module",
+      "source": "STATUS.md, modules"
+    },
+    "T9": {
+      "state": "pass",
+      "text": "Idle checks pass, also on the plate; knocks above a disc reach the ADC limits",
+      "source": "2026-12-09_163206_t09.log, 2026-12-09_164852_t09.log, 2026-12-16_111424_t09_glued.log"
+    },
+    "T10": {
+      "state": "todo",
+      "text": "Not run yet; the plate is ready for it",
+      "source": "docs/ROADMAP.md, step 3"
+    },
+    "T11": {
+      "state": "todo",
+      "text": "Not run yet; the plate is ready for it",
+      "source": "docs/ROADMAP.md, step 3"
+    },
+    "T12": {
+      "state": "part",
+      "text": "Benchmark 1 has run (84 of 90 right); latency and false triggers not measured",
+      "source": "docs/app/results/2026-12-16_152935_eval.json; docs/ROADMAP.md, step 8"
+    },
+    "T13": {
+      "state": "todo",
+      "text": "Not run on hardware",
+      "source": "STATUS.md, notes on t13"
+    },
+    "T14": {
+      "state": "todo",
+      "text": "No value recorded",
+      "source": "CHECKLIST.md (blank)"
+    }
+  },
+  "display": {
+    "plate.size": "30 × 20 cm",
+    "plate.thickness": "2 mm",
+    "plate.cell": "10 × 6.67 cm",
+    "plate.mass_g": "140",
+    "plate.piezo_xy": "(±13, ±5)",
+    "plate.piezo_xy_first": "(±5, ±3.33)",
+    "plate.foot_cm": "2.5",
+    "dop.first": "8.2",
+    "dop.now": "1.55",
+    "dop.points": "35",
+    "design.odr": "400",
+    "design.period_ms": "20",
+    "design.adc_ks": "100",
+    "design.baud": "921 600",
+    "design.accuracy_pct": "95",
+    "design.latency_ms": "100",
+    "design.b2_target_cm": "2",
+    "design.guard_r": "1.2–1.5",
+    "design.grid": "7 × 5",
+    "design.grid_points": "35",
+    "design.knocks_per_point": "15",
+    "design.dataset_knocks": "525",
+    "design.spacing": "6.7–10 cm",
+    "design.bus_estimate": "60–70",
+    "bus.payload_kb": "21.6",
+    "bus.capacity_kb": "44.4",
+    "bus.payload_pct": "49",
+    "bus.payload_pct_800": "97",
+    "bus.loop_pct": "72",
+    "bus.fifo_frames": "170",
+    "bus.fifo_ms": "425",
+    "t02.result": "PASS",
+    "t02.channels": "8 of 8",
+    "t03.result": "PASS",
+    "t03.transfers": "10⁶",
+    "t03.errors": "0",
+    "t03.seconds": "156",
+    "t03.khz": "400",
+    "t04.result": "PASS",
+    "t04.minutes": "10",
+    "t04.loop_avg_ms": "14.4",
+    "t04.loop_max_ms": "19.4",
+    "t04.overflows": "0",
+    "t04.i2c_errors": "0",
+    "t04.max_level": "15",
+    "t04.dev_min": "−2.8",
+    "t04.dev_max": "+1.3",
+    "t05.result": "FAIL",
+    "t05.rate_min": "388.5",
+    "t05.rate_max": "405.0",
+    "t05.limit_pct": "4",
+    "t05.knocks": "41",
+    "t05.worst_g": "23.1",
+    "t05.worst_sensor": "I6",
+    "t06.result": "PASS",
+    "t06.median_mg": "4.51",
+    "t06.noisiest": "I1",
+    "t06.noisiest_mg": "4.76",
+    "t06.threshold_mg": "22.6",
+    "t06.seconds": "60",
+    "first.t04_silent": "I2",
+    "first.t04_result": "PASS",
+    "first.t04_dev_min": "−2.9",
+    "first.t04_dev_max": "+1.2",
+    "first.t05_errors": "57",
+    "first.t05_knock": "18",
+    "first.t05_result": "PASS",
+    "last.t05_result": "PASS",
+    "last.t05_errors": "3",
+    "last.t05_recoveries": "1",
+    "last.t05_reinit": "2",
+    "last.t05_sensors": "I4 and I3",
+    "last.t05_back_s": "1.05 and 2.35",
+    "t09.result": "PASS",
+    "t09.rate": "100 006",
+    "t09.idle_min": "1893",
+    "t09.idle_max": "1908",
+    "t09.rms_max": "2.5",
+    "t09.rms_limit": "8",
+    "t09.knocks": "13",
+    "limit.old_pct": "2",
+    "limit.new_pct": "4",
+    "busfix.timeout_ms": "100",
+    "busfix.old_ms": "250",
+    "busfix.old_round_s": "2.25",
+    "busfix.watchdog_s": "2",
+    "busfix.setup_before_ns": "100",
+    "busfix.setup_after_ns": "500",
+    "fe.vmid": "1.65",
+    "fe.divider_ua": "165",
+    "fe.hp_lo": "53",
+    "fe.hp_hi": "159",
+    "fe.disc_nf": "10–30",
+    "fe.lp_khz": "16",
+    "fe.lp_khz_1": "15.9",
+    "fe.clamp_lo": "−0.65",
+    "fe.clamp_hi": "3.95",
+    "fe.spike_v": "30",
+    "fe.spike_ma": "2.6",
+    "adc.c_range": "5–6",
+    "adc.r_range": "1.7–2",
+    "adc.c_first_pf": "4.9",
+    "adc.c_now_pf": "5.9",
+    "adc.c_pf": "5.7",
+    "adc.r_mohm": "1.75",
+    "adc.first_estimate_v": "1.05",
+    "adc.before_model_v": "0.98",
+    "adc.before_mean_v": "1.035",
+    "adc.model_below_pct": "6",
+    "adc.before_mv_min": "1010",
+    "adc.before_mv_max": "1050",
+    "adc.t00_mv": "1594–1601",
+    "adc.after_model_v": "1.54",
+    "adc.after_mv_min": "1525",
+    "adc.after_mv_max": "1538",
+    "adc.after_counts_min": "1893",
+    "adc.after_counts_max": "1908",
+    "adc.after_rms": "1.0–2.5",
+    "adc.limit": "1900 ± 150",
+    "hum.rms_min": "5.2",
+    "hum.rms_max": "8.7",
+    "hum.rms_limit": "8",
+    "hum.triggers": "22",
+    "hum.seconds": "60",
+    "hum.trigger_counts": "60",
+    "hum.battery_rms": "2.3–2.6",
+    "b1.floor_cm": "3.2",
+    "b1.trigger_mg": "300",
+    "b1.ratio": "1.05",
+    "b1.fw_version": "0.2.0",
+    "b1.early_ratio": "1.10",
+    "b1.early_samples": "4",
+    "b1.refractory_ms": "300",
+    "b1.window_after_ms": "37.5",
+    "lat.rest_ms": "37.5",
+    "lat.skew_ms": "2.5",
+    "lat.wait_ms": "20",
+    "lat.loop_min_ms": "13.2",
+    "lat.loop_max_ms": "19.4",
+    "lat.line_ms": "0.07",
+    "lat.fw_best": "51",
+    "lat.fw_typical": "63",
+    "lat.fw_worst": "80",
+    "lat.left_ms": "20",
+    "lat.host_median": "4–5",
+    "lat.host_max": "9",
+    "guard.r_lo": "1.2",
+    "guard.r_hi": "1.5",
+    "guard.s_lo": "6.7",
+    "guard.s_hi": "10",
+    "guard.lo_short.reach": "2.7",
+    "guard.lo_short.band": "1.2",
+    "guard.lo_long.reach": "4.1",
+    "guard.lo_long.band": "1.8",
+    "guard.hi_short.reach": "2.1",
+    "guard.hi_short.band": "2.6",
+    "guard.hi_long.reach": "3.1",
+    "guard.hi_long.band": "3.8",
+    "p02.channels": "8 of 8",
+    "p05.knocks": "9",
+    "p05.saturated": "0",
+    "p05.worst_g": "15.2",
+    "p05.worst_sensor": "I7",
+    "p05.limit_g": "15.5",
+    "p05.reinit": "0",
+    "p05.rate_min": "388.5",
+    "p05.rate_max": "405.0",
+    "p06.median_mg": "4.56",
+    "p06.noisiest": "I2",
+    "p06.noisiest_mg": "4.99",
+    "p06.threshold_mg": "22.8",
+    "p06.trigger_x": "60",
+    "p06.trigger_x_median": "66",
+    "p09.idle_min": "1800",
+    "p09.idle_max": "1909",
+    "p09.rms_min": "2.2",
+    "p09.rms_max": "2.6",
+    "p09.knocks": "4",
+    "p09.rail_knocks": "4",
+    "p09.rail_channels": "A0, A1, A3",
+    "p09.spike_rate": "221–232",
+    "p09.spike_max": "90",
+    "p09.trigger_counts": "60",
+    "p09.quiet_s": "11",
+    "p09.a2_drop": "94",
+    "spike.false_knocks": "94",
+    "spike.seconds": "64",
+    "spike.samples": "3",
+    "t7.runs": "11",
+    "t7.runs_used": "10",
+    "t7.per_run": "20",
+    "t7.knocks": "200",
+    "t7.limit_pct": "10",
+    "t7.i0_i4": "1.021",
+    "t7.i2_i6": "1.246",
+    "t7.i0_i4_off": "2.1",
+    "t7.i2_i6_off": "24.6",
+    "t7.corner_spread": "38.7",
+    "t7.cv_max": "29.3",
+    "t7.i3_mg": "4222",
+    "t7.i3_solver": "0.713",
+    "t7.i3_now": "0.980",
+    "t7.i4_solver": "0.954",
+    "t7.i4_now": "1.005",
+    "t7.by_hand": "I3 and I4",
+    "b1.eval_knocks": "90",
+    "b1.per_zone": "10",
+    "b1.right": "84",
+    "b1.unsure": "4",
+    "b1.wrong": "2",
+    "b1.answered": "86",
+    "b1.pct": "93.3",
+    "b1.pct_answered": "97.7",
+    "b1.ci_lo": "86",
+    "b1.ci_hi": "97",
+    "b1.cell_error_cm": "0.23",
+    "b1.weak_zone": "4",
+    "b1.weak_right": "7",
+    "b1.eval_thr": "300",
+    "b1.eval_ratio": "1.05",
+    "b1.now_thr": "300",
+    "b1.now_ratio": "1.05",
+    "b1.changed_since": "I4",
+    "b1.restarts": "0",
+    "b1.second_median_pct": "73",
+    "b1.second_min_pct": "46",
+    "b1.replay_r13": "32",
+    "b1.replay_r12": "16",
+    "b1.live_r13": "23 of 38",
+    "b1.live_r12": "33 of 52",
+    "b1.replay_now": "86 right, 3 not sure, 1 wrong",
+    "fs.knocks": "200",
+    "fs.runs": "10",
+    "fs.peak": "158",
+    "fs.peak_pct": "79.0",
+    "fs.energy": "179",
+    "fs.energy_pct": "89.5",
+    "fs.early": "196",
+    "fs.early_pct": "98.0",
+    "fs.early_ms": "10",
+    "fs.early_samples": "4",
+    "fs.peak_within": "188",
+    "fs.peak_within_ms": "5",
+    "fs.late": "126",
+    "fs.late_pct": "63.0",
+    "fs.guard_ratio": "1.2",
+    "fs.guard": "175 right, 25 not sure, 0 wrong",
+    "gain.solver.0": "1.089",
+    "gain.eval.0": "1.089",
+    "gain.now.0": "1.089",
+    "gain.solver.1": "1.078",
+    "gain.eval.1": "1.078",
+    "gain.now.1": "1.078",
+    "gain.solver.2": "1.125",
+    "gain.eval.2": "1.125",
+    "gain.now.2": "1.125",
+    "gain.solver.3": "0.713",
+    "gain.eval.3": "0.980",
+    "gain.now.3": "0.980",
+    "gain.solver.4": "0.954",
+    "gain.eval.4": "0.954",
+    "gain.now.4": "1.005",
+    "gain.solver.5": "0.996",
+    "gain.eval.5": "0.996",
+    "gain.now.5": "0.996",
+    "gain.solver.6": "0.878",
+    "gain.eval.6": "0.878",
+    "gain.now.6": "0.878",
+    "gain.solver.7": "0.955",
+    "gain.eval.7": "0.955",
+    "gain.now.7": "0.955",
+    "gain.solver.8": "1.212",
+    "gain.eval.8": "1.212",
+    "gain.now.8": "1.212"
+  }
+}

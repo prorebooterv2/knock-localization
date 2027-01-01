@@ -1,0 +1,46 @@
+[package]
+name = "knock-app"
+description = "Application firmware for the knock-localization plate: Benchmark 1 live (knock_live) and collection mode (knock_collect)"
+version = "0.3.0"
+edition.workspace = true
+license.workspace = true
+publish.workspace = true
+
+[[bin]]
+name = "knock_live"
+path = "src/main.rs"
+test = false
+bench = false
+
+[[bin]]
+name = "knock_collect"
+path = "src/collect/main.rs"
+test = false
+bench = false
+
+[features]
+# Zone feature of knock_live. Off (the default): the peak, with the settings
+# the demo runs. On: the early RMS, with its own guard ratio and gains. See
+# `EARLY_RMS` in src/config.rs. knock_collect does not use it.
+early-rms = []
+
+[dependencies]
+# Board support, the sensor array and the line writer. Linking it also brings
+# in the defmt RTT logger and the panic handler.
+knock-bench = { path = "../knock-bench" }
+knock-drivers = { workspace = true, features = ["defmt"] }
+
+embassy-executor = { workspace = true }
+embassy-time = { workspace = true }
+# knock_collect names the watchdog and LED types in its state.
+embassy-stm32 = { workspace = true }
+
+# `singleton!` for knock_collect's piezo window buffer.
+cortex-m = { workspace = true }
+
+# The entry point that `#[embassy_executor::main]` expands to.
+cortex-m-rt = { workspace = true }
+
+defmt = { workspace = true }
+
+embedded-io-async = { workspace = true }

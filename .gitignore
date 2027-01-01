@@ -1,0 +1,28 @@
+# Rust build output (each workspace and worktree builds into its own target/)
+target/
+
+# Python environment of the host tools
+.venv/
+
+# Recorded datasets and logs
+data/
+
+# Agent working files
+.agent-briefs/
+.agent-summaries/
+.claude/worktrees/
+
+# Datasheets and manuals (copyrighted; kept locally)
+references/
+
+# Authors' names and the course name, and everything built with them
+# (authors.env.example, tools/authors.py)
+authors.env
+slides/progress-1/data/authors.local.json
+slides/progress-1/out/*.named.pdf
+report/authors.local.tex
+report/main-named.*
+
+# Python by-products
+__pycache__/
+.pytest_cache/

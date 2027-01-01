@@ -1,0 +1,137 @@
+{
+  "about": "Values typed by hand for the final deck, because the files they come from stay out of the repository (data/ is ignored by git) or exist only in the history. tools/build_numbers.py reads this file together with slides/progress-1/data/manual.json (T7, the first live sessions, the study of the T7 windows); tests/test_numbers.py checks the arithmetic. Change a value here only together with its source.",
+  "idle_session": {
+    "source": "The recorder's summary at the end of the idle session of 18 December 2026 (host/collect, set `idle`, person A): '15 of 105 knocks accepted; 0 undone, 0 damaged, 2 ignored'. The session directory is in data/collect/, not in the repository; its K, E and status lines and the P rows of one knock are in data/excerpts/idle-20261218.log.",
+    "accepted": 15,
+    "ignored": 2,
+    "ignored_why": "the recorder's own rule: too soon after the target was shown",
+    "verify": "Whether anybody touched the plate or the table during the two P3 knocks (42 and 44), which carry a slow swing of several hundred counts besides the burst, is not recorded."
+  },
+  "first_collect": {
+    "source": "knock_collect before PR #49: firmware/knock-app/src/collect/config.rs and docs/app/collect.md as they were then. That version read one accelerometer FIFO per half of the ADC buffer while it waited for a knock.",
+    "read_cap_frames": 48,
+    "addressing_bytes_per_read": 10,
+    "addressing_note": "Multiplexer write (2 bytes), FIFO_LENGTH read (5), FIFO_DATA read header (3): 232 bytes for 37 frames of 6 bytes, as the collect.md of that version states."
+  },
+  "after_fix": {
+    "source": "Manager's reading of the check sessions of 21 December 2026 (knock_collect after PR #49, reporting version 0.2.0; data/collect-check/, not in the repository). docs/bench/STATUS.md, 'Notes on knock_collect', covers the first two of them; its values are read from there by build_numbers.py. Typed here: only what STATUS.md does not say or gives with a narrower range.",
+    "date": "2026-12-21",
+    "unread_us_max": 11250,
+    "unread_us_limit": 20480,
+    "period_us": [
+      2469,
+      2589
+    ],
+    "common_shift": {
+      "counts": [
+        50,
+        200
+      ],
+      "largest": 622,
+      "largest_on": "P3",
+      "what": "A few recorded events in which all four piezo inputs shift together, with no accelerometer signal. Source unknown."
+    }
+  },
+  "b2_growth": {
+    "source": "`locate evaluate` of 22 to 24 December 2026, results.json in data/locate/check/, data/locate/a-main/ and data/locate/abc-gp/ (git-ignored): split leave-points-out, method 2d-gp, metrics.median_cm. The values of the full set are not typed here; they come from the import.",
+    "method": "2d-gp",
+    "steps": [
+      {
+        "knocks": 70,
+        "points": 35,
+        "people": 1,
+        "nearest_point_cm": 4.0,
+        "median_cm": 4.04
+      },
+      {
+        "knocks": 525,
+        "points": 35,
+        "people": 1,
+        "nearest_point_cm": 4.0,
+        "median_cm": 3.87
+      },
+      {
+        "knocks": 1410,
+        "points": 59,
+        "people": 2,
+        "nearest_point_cm": 2.8,
+        "median_cm": 2.59
+      }
+    ]
+  },
+  "i5_fault": {
+    "source": "Status lines (`# status`), E lines and start times in the raw logs of 23 and 24 December 2026 under data/locate/live/, data/collect/, data/collect-check/ and data/locate/live-eval/ (git-ignored), and the RTT log of knock 1533 as quoted in .agent-briefs/fifo-repair.md.",
+    "last_good": {
+      "time": "17:42",
+      "knocks": 1449,
+      "why": "last status line on file with broken=0 and i2c_errors=0"
+    },
+    "bad_by": "17:50",
+    "bad_by_why": "knock 1533, 15 010.5 s after the start of the board. The counter (broken=61 at knock 1581) puts the first unusable readout at about knock 1521, shortly before.",
+    "first_bad_knock_about": 1521,
+    "sessions_without": 2,
+    "sessions_time": "09:40 to 10:17",
+    "later_knocks": 175,
+    "bus_errors": 10,
+    "idle_before_h": 3,
+    "accuracy_without": {
+      "median_cm": 1.28,
+      "method": "2d-gp",
+      "knocks": 350,
+      "source": "Manager's evaluation of 24 December 2026 (git-ignored), repeated on the same day with host/locate: I5 set to missing in every session, trained on the four complete main sessions (1530 knocks), tested on both sessions of the next morning (350 knocks at the 35 grid points, all of them trained on)."
+    },
+    "repair_status": "tested on the board with a provoked fault (one repair)",
+    "repair_status_note": "The one place that says how far the repair is. Slides 11 and 37 print it as {{i5.repair}}; change it here, then run build_numbers.py.",
+    "repair_status_source": "Board test of 24 December 2026, 11:03, reported by the manager: a test build made I5's FIFO data unusable on purpose; knock 1 had no I5 data, the firmware set I5 up again (reinits=1, broken=2, unusable=000001000), knocks 2 and 3 had all nine sensors. The normal build then took 10 knocks without a warning."
+  },
+  "knock_timing": {
+    "source": "Five sessions of knock_collect 0.3.0 of 23 and 24 December 2026 under data/collect/ (git-ignored; 1708 knocks, all with nine sensors), read from their raw.log on 24 December: host time stamps of the K, E and `# ready` lines, and the status lines.",
+    "send_ms": 396,
+    "send_ms_why": "K line to E line: medians of the five sessions 393 to 397",
+    "after_send_ms": 88,
+    "after_send_ms_why": "E line to `# ready`: K to `# ready` 482 to 485 (medians), less send_ms",
+    "knock_bytes": 33000,
+    "knock_bytes_why": "K to E lines with line ends: medians 32 718 to 33 092",
+    "tail_frames": 11,
+    "tail_frames_why": "second read of a sensor: 11 frames in most readouts, 10 or 12 in the others",
+    "scan_busy_us": 2796,
+    "scan_busy_us_why": "proc_us, highest of a 5 s period: median in periods with a knock; at most 2886",
+    "unread_max_us": 11392,
+    "unread_max_us_why": "unread_us, highest value of the five sessions; the ADC buffer holds 20 480",
+    "period_min_us": 2466,
+    "period_min_us_why": "shortest measured sample period of a module (period_us)"
+  },
+  "ml_fits": {
+    "source": "The output of `locate evaluate` of 24 December 2026 (data/locate/final/results.json, git-ignored): `folds` of 2d-knn, 2d-gp and 2d-mlp in the split leave-points-out, five folds each; and the meta data of data/locate/model-final.npz, the model of the live demo.",
+    "knn_k": [
+      27,
+      27,
+      27,
+      27,
+      9
+    ],
+    "gp_live": {
+      "amplitude": 0.571,
+      "length_scale": 2.72,
+      "noise": 0.00974
+    },
+    "gp_length_scales": [
+      2.86,
+      2.81,
+      2.81,
+      2.69,
+      2.81
+    ],
+    "mlp_at_iteration_limit": [
+      13,
+      13
+    ],
+    "mlp_at_iteration_limit_why": "fits that stopped at max_iter, of all fits in the four splits (5 + 5 + 2 + 1)",
+    "features": {
+      "imu": 9,
+      "tdoa": 4,
+      "piezo_amp": 4,
+      "clipped": 4
+    }
+  }
+}
